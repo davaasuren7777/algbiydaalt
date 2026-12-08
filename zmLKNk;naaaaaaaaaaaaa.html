@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown Timer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #101827, #263b5c);
+      color: white;
+    }
+    .timer-card {
+      width: min(90%, 420px);
+      padding: 38px 28px;
+      text-align: center;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 22px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.28);
+    }
+    h1 { margin: 0 0 10px; font-size: 30px; }
+    .description { color: #cbd5e1; margin-bottom: 25px; }
+    #number {
+      margin: 12px auto 25px;
+      width: 190px;
+      height: 190px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 7px solid #60a5fa;
+      border-radius: 50%;
+      font-size: 76px;
+      font-weight: bold;
+      color: #bfdbfe;
+      background: rgba(15,23,42,0.55);
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 13px 30px;
+      background: #38bdf8;
+      color: #082f49;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #7dd3fc; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    #message { min-height: 24px; margin-top: 18px; color: #bbf7d0; }
+  </style>
+</head>
+<body>
+  <main class="timer-card">
+    <h1>Countdown Timer</h1>
+    <p class="description">10 секундийн буурах тоолуур</p>
+    <div id="number" aria-live="polite">10</div>
+    <button id="startButton" type="button">Эхлэх</button>
+    <p id="message">Эхлэх товчийг дарна уу.</p>
+  </main>
+
+  <script>
+    // HTML элементүүдийг сонгож авна.
+    const numberElement = document.getElementById("number");
+    const startButton = document.getElementById("startButton");
+    const messageElement = document.getElementById("message");
+
+    // Тоолуурын анхны утга болон төлөв.
+    let count = 10;
+    let timerId = null;
+
+    // function: тоолуурыг эхлүүлж, секунд тутам бууруулна.
+    function startCountdown() {
+      if (timerId !== null) return;
+
+      count = 10;
+      numberElement.textContent = count;
+      messageElement.textContent = "Тоолж байна...";
+      startButton.disabled = true;
+
+      // for: 10-аас 0 хүртэлх утгуудыг шалгана.
+      for (let i = 10; i >= 0; i--) {
+        console.log("Тоолох дараалал:", i);
+      }
+
+      timerId = setInterval(function () {
+        count--;
+        numberElement.textContent = count;
+
+        if (count <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          messageElement.textContent = "Дууслаа!";
+          startButton.disabled = false;
+        }
+      }, 1000);
+    }
+
+    // for...of: массивын утгуудыг дарааллаар уншина.
+    const labels = ["Эхлэл", "Тоолж байна", "Дууслаа"];
+    for (const label of labels) {
+      console.log("Төлөв:", label);
+    }
+
+    // for...in: объектын түлхүүрүүдийг уншина.
+    const timerInfo = { duration: 10, unit: "секунд", mode: "буурах" };
+    for (const key in timerInfo) {
+      console.log(key + ":", timerInfo[key]);  
+    }
+
+    // forEach: массивын элемент бүрт үйлдэл хийнэ.
+    labels.forEach(function (label, index) {
+      console.log(index + 1, label);
+    });
+
+    // HTML event: товч дарахад функц ажиллана.
+    startButton.addEventListener("click", startCountdown);
+  </script>
+</body>
+</html>
